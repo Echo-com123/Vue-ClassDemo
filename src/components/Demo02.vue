@@ -10,16 +10,20 @@
 
 
 <script setup>
-import url1 from '../assets/hero.png'
-const img = url1
+import { onBeforeMount, onMounted, onBeforeUnmount, onUpdated, ref } from 'vue'
+import Demo02 from './Demo02.vue'   // ✅ 按实际路径修改
 
-const a = 'a'
+const num = ref(122)
 
-const onclick = () => {
-  alert('你点击了按钮')
-}
+onBeforeMount(() => console.log('onBeforeMount'))
+onMounted(() => {
+  console.log('onMounted')
+  show()
+})
+onUpdated(() => console.log('onUpdated'))
+onBeforeUnmount(() => console.log('onBeforeUnmount'))
 
-
+const show = () => console.log('aaaaa')
 </script>
 
 <style scoped>
